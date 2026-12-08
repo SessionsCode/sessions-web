@@ -96,9 +96,3 @@ export interface SessionsScheduleEventMap extends HTMLElementEventMap {
   'sessions:filters-change': ScheduleFiltersChangeEvent;
   'sessions:booking-change': ScheduleBookingChangeEvent;
 }
-
-declare global {
-  interface HTMLElementTagNameMap {
-    'sessions-schedule': SessionsSchedule;
-  }
-}

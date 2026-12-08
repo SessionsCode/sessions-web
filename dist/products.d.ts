@@ -37,9 +37,3 @@ export declare class SessionsProducts extends HTMLElement {
    */
   headingStyle: 'display' | null;
 }
-
-declare global {
-  interface HTMLElementTagNameMap {
-    'sessions-products': SessionsProducts;
-  }
-}

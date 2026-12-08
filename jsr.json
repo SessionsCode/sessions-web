@@ -1,6 +1,6 @@
 {
   "name": "@sessions/web",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "Apache-2.0",
   "exports": {
     ".": "./dist/index.js",
@@ -19,6 +19,10 @@
     "./preact": "./dist/preact.js",
     "./react": "./dist/react.js"
   },
+  "imports": {
+    "preact": "npm:preact@^10.19.0",
+    "react": "npm:react@^19.0.0"
+  },
   "publish": {
     "include": [
       "dist",
@@ -26,6 +30,9 @@
       "LICENSE",
       "NOTICE",
       "CHANGELOG.md"
+    ],
+    "exclude": [
+      "dist/npm"
     ]
   }
 }

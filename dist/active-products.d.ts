@@ -13,9 +13,3 @@ export declare class SessionsActiveProducts extends HTMLElement {
    */
   auth: string | null;
 }
-
-declare global {
-  interface HTMLElementTagNameMap {
-    'sessions-active-products': SessionsActiveProducts;
-  }
-}

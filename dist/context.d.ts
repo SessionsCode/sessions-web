@@ -38,9 +38,3 @@ export declare class SessionsContext extends HTMLElement {
 export interface SessionsContextEventMap extends HTMLElementEventMap {
   'sessions:purchase': SessionsPurchaseEvent;
 }
-
-declare global {
-  interface HTMLElementTagNameMap {
-    'sessions-context': SessionsContext;
-  }
-}

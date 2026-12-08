@@ -25,9 +25,3 @@ export declare class SessionsAccountMenu extends HTMLElement {
    */
   scheduleUrl: string | null;
 }
-
-declare global {
-  interface HTMLElementTagNameMap {
-    'sessions-account-menu': SessionsAccountMenu;
-  }
-}

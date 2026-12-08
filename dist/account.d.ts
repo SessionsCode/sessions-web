@@ -13,9 +13,3 @@ export declare class SessionsAccount extends HTMLElement {
    */
   auth: string | null;
 }
-
-declare global {
-  interface HTMLElementTagNameMap {
-    'sessions-account': SessionsAccount;
-  }
-}

@@ -25,9 +25,3 @@ export declare class SessionsReservations extends HTMLElement {
    */
   pageSize: string | null;
 }
-
-declare global {
-  interface HTMLElementTagNameMap {
-    'sessions-reservations': SessionsReservations;
-  }
-}

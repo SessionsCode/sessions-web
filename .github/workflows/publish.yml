@@ -93,13 +93,17 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
       # The Preact and React bindings import their framework, an optional peer
-      # dependency; JSR resolves it from an installed copy.
+      # dependency. `jsr.json` maps each to npm for the registry; the CLI
+      # checks those imports against an installed copy first.
       - name: Install the bindings' frameworks
         if: steps.check.outputs.exists != 'true'
         run: npm install --no-save --no-package-lock --ignore-scripts preact@10 react@19
-      # `--allow-slow-types`: the declarations add each element's tag to
-      # `HTMLElementTagNameMap`, and the bindings add the tags to JSX. JSR
-      # can't check global augmentations, so it would refuse them otherwise.
+      # JSR's declarations are `dist/*.d.ts`: unlike npm's (`dist/npm/`), they
+      # don't add the tags to the global types, which JSR refuses outright.
+      # `--allow-slow-types`: a declaration the JSR checker can't follow
+      # shouldn't hold up a release that npm already has.
+      # `--allow-dirty`: the install above leaves `node_modules/` in the
+      # checkout, and the tag's files are what JSR receives either way.
       - name: Publish to JSR
         if: steps.check.outputs.exists != 'true'
-        run: npx --yes jsr@0.14.3 publish --allow-slow-types
+        run: npx --yes jsr@0.14.3 publish --allow-slow-types --allow-dirty

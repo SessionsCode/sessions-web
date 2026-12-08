@@ -1,5 +1,11 @@
 # @sessions.code/web
 
+## 0.1.1
+
+### Patch Changes
+
+- Published to JSR as `@sessions/web`. From JSR, the elements and the Preact and React components are typed, but a tag isn't added to TypeScript's global element types: write `document.querySelector<SessionsSchedule>('sessions-schedule')` (with `import type {SessionsSchedule} from '@sessions/web/schedule'`), or install from npm for typed tags in `querySelector` and JSX. The React components from JSR need React 19.
+
 ## 0.1.0
 
 ### Minor Changes

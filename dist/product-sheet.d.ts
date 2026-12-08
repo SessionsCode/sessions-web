@@ -44,9 +44,3 @@ export declare class SessionsProductSheet extends HTMLElement {
 export interface SessionsProductSheetEventMap extends HTMLElementEventMap {
   'sessions:sheet-close': SessionsSheetCloseEvent;
 }
-
-declare global {
-  interface HTMLElementTagNameMap {
-    'sessions-product-sheet': SessionsProductSheet;
-  }
-}

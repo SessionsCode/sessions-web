@@ -84,9 +84,3 @@ export interface SessionsAppointmentsEventMap extends HTMLElementEventMap {
   'sessions:booking-complete': AppointmentsBookingCompleteEvent;
   'sessions:sheet-close': SessionsSheetCloseEvent;
 }
-
-declare global {
-  interface HTMLElementTagNameMap {
-    'sessions-appointments': SessionsAppointments;
-  }
-}

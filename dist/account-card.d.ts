@@ -31,9 +31,3 @@ export declare class SessionsAccountCard extends HTMLElement {
    */
   productsUrl: string | null;
 }
-
-declare global {
-  interface HTMLElementTagNameMap {
-    'sessions-account-card': SessionsAccountCard;
-  }
-}

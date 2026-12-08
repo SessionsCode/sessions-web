@@ -1,6 +1,6 @@
 {
   "name": "@sessions.code/web",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sessions web components: a business's schedule, booking, products and account, as HTML elements for any website.",
   "keywords": [
     "sessions",
@@ -26,69 +26,70 @@
   ],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
+      "types": "./dist/npm/index.d.ts",
       "default": "./dist/index.js"
     },
     "./context": {
-      "types": "./dist/context.d.ts",
+      "types": "./dist/npm/context.d.ts",
       "default": "./dist/context.js"
     },
     "./schedule": {
-      "types": "./dist/schedule.d.ts",
+      "types": "./dist/npm/schedule.d.ts",
       "default": "./dist/schedule.js"
     },
     "./appointments": {
-      "types": "./dist/appointments.d.ts",
+      "types": "./dist/npm/appointments.d.ts",
       "default": "./dist/appointments.js"
     },
     "./sheet": {
-      "types": "./dist/sheet.d.ts",
+      "types": "./dist/npm/sheet.d.ts",
       "default": "./dist/sheet.js"
     },
     "./products": {
-      "types": "./dist/products.d.ts",
+      "types": "./dist/npm/products.d.ts",
       "default": "./dist/products.js"
     },
     "./product-sheet": {
-      "types": "./dist/product-sheet.d.ts",
+      "types": "./dist/npm/product-sheet.d.ts",
       "default": "./dist/product-sheet.js"
     },
     "./account-menu": {
-      "types": "./dist/account-menu.d.ts",
+      "types": "./dist/npm/account-menu.d.ts",
       "default": "./dist/account-menu.js"
     },
     "./account-card": {
-      "types": "./dist/account-card.d.ts",
+      "types": "./dist/npm/account-card.d.ts",
       "default": "./dist/account-card.js"
     },
     "./account": {
-      "types": "./dist/account.d.ts",
+      "types": "./dist/npm/account.d.ts",
       "default": "./dist/account.js"
     },
     "./reservations": {
-      "types": "./dist/reservations.d.ts",
+      "types": "./dist/npm/reservations.d.ts",
       "default": "./dist/reservations.js"
     },
     "./active-products": {
-      "types": "./dist/active-products.d.ts",
+      "types": "./dist/npm/active-products.d.ts",
       "default": "./dist/active-products.js"
     },
     "./user": {
-      "types": "./dist/user.d.ts",
+      "types": "./dist/npm/user.d.ts",
       "default": "./dist/user.js"
     },
     "./preact": {
-      "types": "./dist/preact.d.ts",
+      "types": "./dist/npm/preact.d.ts",
       "default": "./dist/preact.js"
     },
     "./react": {
-      "types": "./dist/react.d.ts",
+      "types": "./dist/npm/react.d.ts",
       "default": "./dist/react.js"
     },
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "!dist/*.d.ts",
     "CHANGELOG.md",
     "NOTICE"
   ],

@@ -25,9 +25,3 @@ export declare class SessionsUser extends HTMLElement {
    */
   scheduleUrl: string | null;
 }
-
-declare global {
-  interface HTMLElementTagNameMap {
-    'sessions-user': SessionsUser;
-  }
-}

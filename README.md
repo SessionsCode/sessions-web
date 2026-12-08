@@ -23,11 +23,11 @@ Or load it straight from a CDN, with no build step at all:
 ```html
 <script
   type="module"
-  src="https://cdn.jsdelivr.net/npm/@sessions.code/web@0.1.0/dist/schedule.js"
+  src="https://cdn.jsdelivr.net/npm/@sessions.code/web@0.1.1/dist/schedule.js"
 ></script>
 ```
 
-`https://unpkg.com/@sessions.code/web@0.1.0/dist/schedule.js` and `https://esm.sh/@sessions.code/web@0.1.0/schedule` serve the same files.
+`https://unpkg.com/@sessions.code/web@0.1.1/dist/schedule.js` and `https://esm.sh/@sessions.code/web@0.1.1/schedule` serve the same files.
 
 ## Quick start
 
@@ -79,7 +79,7 @@ Each element's page on [go.sessions.website/build/embeds](https://go.sessions.we
 
 ## Scripting
 
-Elements are typed: TypeScript knows each tag (`document.querySelector('sessions-schedule')` is a `SessionsSchedule`), its properties and methods, and the events it dispatches.
+Elements are typed: TypeScript knows each tag (`document.querySelector('sessions-schedule')` is a `SessionsSchedule`), its properties and methods, and the events it dispatches. From JSR, which doesn't let a package add to the global types, the tag isn't known: name the class instead, `document.querySelector<SessionsSchedule>('sessions-schedule')` with `import type {SessionsSchedule} from '@sessions/web/schedule'`.
 
 ```ts
 import '@sessions.code/web/schedule';
@@ -111,7 +111,7 @@ export function Book() {
 }
 ```
 
-`@sessions.code/web/react` has the same components for React. Import the elements themselves too (`import '@sessions.code/web';`), on the client only: they need a browser's `customElements`. Both bindings also teach your JSX the elements' tags, so `<sessions-schedule business="your-handle" />` type-checks as is. Preact and React are optional peer dependencies.
+`@sessions.code/web/react` has the same components for React. Import the elements themselves too (`import '@sessions.code/web';`), on the client only: they need a browser's `customElements`. From npm, both bindings also teach your JSX the elements' tags, so `<sessions-schedule business="your-handle" />` type-checks as is. Preact and React are optional peer dependencies (from JSR, React 19).
 
 ## Branding
 
