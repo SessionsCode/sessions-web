@@ -1,0 +1,1 @@
+function e(e){return Math.max(3,Math.ceil(e*.2))}function t(t,n){return t==null||t<=0?!1:t<=(n==null||n<=0?10:Math.min(10,e(n)))}function n(e){switch(e){case`soldOut`:return`sold out`;case`lastSpot`:return`1 spot left`;case`fewLeft`:return`a few spots left`;case`open`:return`spots available`;default:return null}}export{t as n,n as t};

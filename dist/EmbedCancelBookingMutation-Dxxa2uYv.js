@@ -1,0 +1,1 @@
+var e=JSON.parse(`{"id":"229694ea1a5346d89114862adafb38f71d2b1e06731d21c4fc4e62ca24539e59","type":"mutation","name":"EmbedCancelBooking"}`);export{e as t};

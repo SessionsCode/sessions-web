@@ -1,0 +1,1 @@
+var e=`.ListEmpty{color:var(--_sessions-text-subdued,#71717a);text-align:center;flex:auto;justify-content:center;align-items:center;padding:2rem 1rem;font-size:.875rem;display:flex}.ListLoading{color:var(--_sessions-text-subdued,#71717a);justify-content:center;align-items:center;padding:3rem 1rem;font-size:.875rem;display:flex}`;export{e as t};

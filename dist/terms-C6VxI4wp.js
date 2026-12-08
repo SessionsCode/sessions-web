@@ -1,0 +1,1 @@
+function e(e,t,n){return e(`vocabulary.${t}.${n}`)}function t(t,n,r){return e(t.translate,n,r).toLocaleLowerCase(t.locale)}function n(e,n,r){return e.translate(`vocabulary.count`,{number:String(r),noun:t(e,n,r===1?`one`:`other`)})}export{e as n,n as t};

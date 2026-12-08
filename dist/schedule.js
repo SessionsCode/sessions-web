@@ -1,0 +1,2 @@
+// @ts-self-types="./schedule.d.ts"
+var e=(typeof navigator>`u`?`en`:navigator.language).split(`-`)[0],t={es:()=>import(`./es-D9GL_cSP.js`),fr:()=>import(`./fr-DbcYYt0G.js`)}[e];t&&t().then(({default:t})=>{let n=Symbol.for(`sessions.embeds.preloadedDictionaries`);(globalThis[n]??={})[e]=t},()=>{});var{SessionsSchedule:n}=await import(`./schedule-E3yK5TYi.js`);export{n as SessionsSchedule};

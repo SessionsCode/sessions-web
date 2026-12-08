@@ -1,0 +1,1 @@
+import{I as e,y as t}from"./framework-noNux89l.js";var n=/* @__PURE__ */ t(void 0,{displayName:`StripeMountHostContext`}),r=0;function i(t){let i=n.use({optional:!0});return e(()=>i==null?null:{host:i,slot:`${t}-${++r}`},[i,t])}export{i as n,n as t};

@@ -1,0 +1,1 @@
+import{d as e}from"./Button-HQ6x1euV.js";import{v as t}from"./framework-noNux89l.js";function n(n){return/* @__PURE__ */ t(e,{...n,children:/* @__PURE__ */ t(`path`,{d:`M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0z`})})}export{n as t};

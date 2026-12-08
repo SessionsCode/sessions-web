@@ -1,0 +1,105 @@
+name: Publish
+
+# Publishes this package to npm (@sessions.code/web) and JSR (@sessions/web)
+# whenever a release tag `v<version>` arrives. Every release is a commit whose
+# tree is exactly the package, so the tag is what both registries receive.
+#
+# Neither registry holds a token for this repository: each trusts this
+# workflow through OpenID Connect (trusted publishing), and npm attaches a
+# provenance statement tying every version to the run that published it.
+#
+# Each job skips a version its registry already has, so re-running is safe.
+# To publish a tag again by hand: Actions → Publish → Run workflow, with the
+# tag.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release tag to publish (e.g. v0.1.0). Empty publishes main, the newest release.
+        required: false
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: publish-${{ inputs.tag || github.ref }}
+
+jobs:
+  npm:
+    name: npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          # Never a cache in a release build.
+          package-manager-cache: false
+      # Trusted publishing needs npm 11.5.1 or newer.
+      - run: npm install --global npm@11.6.1 && npm --version
+      - id: check
+        name: Skip a version npm already has
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if npm view "${name}@${version}" version > /dev/null 2>&1; then
+            echo "${name}@${version} is already on npm."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish to npm
+        if: steps.check.outputs.exists != 'true'
+        run: npm publish --access public
+
+  jsr:
+    name: JSR
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - id: check
+        name: Skip a version JSR already has
+        run: |
+          name="$(node -p "require('./jsr.json').name")"
+          version="$(node -p "require('./jsr.json').version")"
+          if curl --fail --silent --show-error "https://jsr.io/${name}/meta.json" \
+            | node --input-type=module -e "const meta = JSON.parse(await new Response(process.stdin).text()); process.exit(meta.versions?.[process.argv[1]] ? 0 : 1);" "${version}"; then
+            echo "${name}@${version} is already on JSR."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      # The Preact and React bindings import their framework, an optional peer
+      # dependency; JSR resolves it from an installed copy.
+      - name: Install the bindings' frameworks
+        if: steps.check.outputs.exists != 'true'
+        run: npm install --no-save --no-package-lock --ignore-scripts preact@10 react@19
+      # `--allow-slow-types`: the declarations add each element's tag to
+      # `HTMLElementTagNameMap`, and the bindings add the tags to JSX. JSR
+      # can't check global augmentations, so it would refuse them otherwise.
+      - name: Publish to JSR
+        if: steps.check.outputs.exists != 'true'
+        run: npx --yes jsr@0.14.3 publish --allow-slow-types

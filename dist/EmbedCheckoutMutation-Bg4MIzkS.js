@@ -1,0 +1,1 @@
+var e=JSON.parse(`{"id":"3dc4b1feac3d09624db0dd0971f1b7d012258447effe7dd33f65211980027cf4","type":"mutation","name":"EmbedCheckout"}`);export{e as t};

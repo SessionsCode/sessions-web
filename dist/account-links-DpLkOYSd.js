@@ -1,0 +1,1 @@
+import{n as e,t}from"./url-Dm59EuTb.js";function n(n){return n==null||n.channels.public.privacy!==`public`?null:new e.Go(`/@${n.handle}`,t).href}function r(r,i){let a=n(i);return a==null?new e.Account(r,t).href:`${a}/account${r===``||r===`/`?``:r.replace(/^\/?/,`/`)}`}export{n,r as t};

@@ -1,0 +1,110 @@
+{
+  "name": "@sessions.code/web",
+  "version": "0.1.0",
+  "description": "Sessions web components: a business's schedule, booking, products and account, as HTML elements for any website.",
+  "keywords": [
+    "sessions",
+    "web-components",
+    "custom-elements",
+    "booking",
+    "scheduling",
+    "preact",
+    "react"
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/SessionsCode/sessions-web#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SessionsCode/sessions-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SessionsCode/sessions-web/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/*.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./context": {
+      "types": "./dist/context.d.ts",
+      "default": "./dist/context.js"
+    },
+    "./schedule": {
+      "types": "./dist/schedule.d.ts",
+      "default": "./dist/schedule.js"
+    },
+    "./appointments": {
+      "types": "./dist/appointments.d.ts",
+      "default": "./dist/appointments.js"
+    },
+    "./sheet": {
+      "types": "./dist/sheet.d.ts",
+      "default": "./dist/sheet.js"
+    },
+    "./products": {
+      "types": "./dist/products.d.ts",
+      "default": "./dist/products.js"
+    },
+    "./product-sheet": {
+      "types": "./dist/product-sheet.d.ts",
+      "default": "./dist/product-sheet.js"
+    },
+    "./account-menu": {
+      "types": "./dist/account-menu.d.ts",
+      "default": "./dist/account-menu.js"
+    },
+    "./account-card": {
+      "types": "./dist/account-card.d.ts",
+      "default": "./dist/account-card.js"
+    },
+    "./account": {
+      "types": "./dist/account.d.ts",
+      "default": "./dist/account.js"
+    },
+    "./reservations": {
+      "types": "./dist/reservations.d.ts",
+      "default": "./dist/reservations.js"
+    },
+    "./active-products": {
+      "types": "./dist/active-products.d.ts",
+      "default": "./dist/active-products.js"
+    },
+    "./user": {
+      "types": "./dist/user.d.ts",
+      "default": "./dist/user.js"
+    },
+    "./preact": {
+      "types": "./dist/preact.d.ts",
+      "default": "./dist/preact.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "NOTICE"
+  ],
+  "peerDependencies": {
+    "preact": ">=10.19",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "preact": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

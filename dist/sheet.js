@@ -1,0 +1,2 @@
+// @ts-self-types="./sheet.d.ts"
+var e=(typeof navigator>`u`?`en`:navigator.language).split(`-`)[0],t={es:()=>import(`./es-D9GL_cSP.js`),fr:()=>import(`./fr-DbcYYt0G.js`)}[e];t&&t().then(({default:t})=>{let n=Symbol.for(`sessions.embeds.preloadedDictionaries`);(globalThis[n]??={})[e]=t},()=>{});var{SessionsSheet:n}=await import(`./sheet-DCLWF2Tr.js`);export{n as SessionsSheet};

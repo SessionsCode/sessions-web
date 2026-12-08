@@ -1,0 +1,31 @@
+{
+  "name": "@sessions/web",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./dist/index.js",
+    "./context": "./dist/context.js",
+    "./schedule": "./dist/schedule.js",
+    "./appointments": "./dist/appointments.js",
+    "./sheet": "./dist/sheet.js",
+    "./products": "./dist/products.js",
+    "./product-sheet": "./dist/product-sheet.js",
+    "./account-menu": "./dist/account-menu.js",
+    "./account-card": "./dist/account-card.js",
+    "./account": "./dist/account.js",
+    "./reservations": "./dist/reservations.js",
+    "./active-products": "./dist/active-products.js",
+    "./user": "./dist/user.js",
+    "./preact": "./dist/preact.js",
+    "./react": "./dist/react.js"
+  },
+  "publish": {
+    "include": [
+      "dist",
+      "README.md",
+      "LICENSE",
+      "NOTICE",
+      "CHANGELOG.md"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+import{t as e}from"./account-menu-DH2jCUCP.js";var t=class extends e{};customElements.get(`sessions-user`)||customElements.define(`sessions-user`,t);export{t as SessionsUser};
